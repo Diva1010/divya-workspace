@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { companyOf, content, getMailto, projectTech, roleDates, TECH_CATEGORY_COLORS, techOf, type Content, type Project } from '../content'
+import { companyOf, content, getMailto, NOW_STATUS_COLORS, projectTech, roleDates, TECH_CATEGORY_COLORS, techOf, type Content, type Project } from '../content'
 import { Icon } from './Icon'
 import { PHOTO_FOCUS_X, PHOTO_FOCUS_Y } from '../scene/photoCrop'
 
@@ -58,8 +58,8 @@ export function ExperienceEntry({ e, heading: H = 'h3' }: { e: Content['experien
 
 export const projectItemId = (p: Project, i: number) => p.id.trim() || String(i)
 
-export const KIND_LABEL: Record<Project['kind'], string> = { game: 'Game', web: 'Web', ml: 'Machine learning' }
-const KIND_COLOR: Record<Project['kind'], string> = { game: TECH_CATEGORY_COLORS['Game & AR'], web: TECH_CATEGORY_COLORS.Frontend, ml: TECH_CATEGORY_COLORS['Data & ML'] }
+export const KIND_LABEL: Record<Project['kind'], string> = { game: 'Game', web: 'Web', ml: 'Machine learning', ar: 'AR' }
+const KIND_COLOR: Record<Project['kind'], string> = { game: TECH_CATEGORY_COLORS['Game & AR'], web: TECH_CATEGORY_COLORS.Frontend, ml: TECH_CATEGORY_COLORS['Data & ML'], ar: TECH_CATEGORY_COLORS['Game & AR'] }
 
 export function ProjectArt({ p, variant }: { p: Project; variant: 'card' | 'tile' }) {
   const src = p.image?.trim() ? safeHref(p.image) : undefined
@@ -152,5 +152,23 @@ export function AboutPhoto() {
       decoding="async"
       style={{ objectPosition: `${PHOTO_FOCUS_X * 100}% ${PHOTO_FOCUS_Y * 100}%` }}
     />
+  )
+}
+
+export function NowPlain({ heading: H }: { heading: 'h2' | 'h3' }) {
+  const { note, projects } = content.now
+  return (
+    <>
+      {note.trim() && <p>{note.replace(/\s*\/\s*/g, ' / ')}</p>}
+      {projects.map((p, n) => (
+        <div key={n}>
+          <H>{p.number} {p.title}</H>
+          <p>Status: <span style={{ color: NOW_STATUS_COLORS[p.status]?.ink, fontWeight: 700 }}>{p.status}</span></p>
+          <p>{p.description}</p>
+          {p.tags.length > 0 && <p>Tags: {p.tags.join(', ')}</p>}
+          {(p.focus ?? []).length > 0 && <ul aria-label="Current focus">{(p.focus ?? []).map((f, i) => <li key={i}>{f.text}: {f.done ? 'done' : 'not done'}</li>)}</ul>}
+        </div>
+      ))}
+    </>
   )
 }

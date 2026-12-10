@@ -1,5 +1,5 @@
 import { content, educationStatus, getCurrentRead, getReading, getTravel, formatExperience, siteTitle, sortedTechs, techMonths, techsByCategory } from '../content'
-import { AboutPhoto, ContactList, DownloadPdf, Empty, ExperienceEntry, ProjectCard, safeHref } from './parts'
+import { AboutPhoto, ContactList, DownloadPdf, Empty, ExperienceEntry, NowPlain, ProjectCard, safeHref } from './parts'
 
 const label = (k: keyof typeof content.sections) => content.sections[k].label
 
@@ -9,7 +9,6 @@ export function Classic() {
   const reading = getReading()
   const currentRead = getCurrentRead()
   const travel = getTravel()
-  const nowItems = now.items.filter((i) => i.trim())
   return (
     <div className="classic">
       <main>
@@ -61,9 +60,9 @@ export function Classic() {
 
         <section aria-labelledby="c-now">
           <h2 id="c-now">{now.heading.trim() || label('now')}</h2>
-          {nowItems.length === 0 && !now.tagline.trim() ? <Empty /> : (
+          {now.projects.length === 0 && !now.tagline.trim() ? <Empty /> : (
             <>
-              {nowItems.length > 0 && <ul>{nowItems.map((i, n) => <li key={n}>{i}</li>)}</ul>}
+              <NowPlain heading="h3" />
               {now.tagline.trim() && <p className="muted">{now.tagline}</p>}
             </>
           )}

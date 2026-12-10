@@ -263,6 +263,36 @@
       "category": "Data & ML"
     },
     {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "category": "Data & ML"
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "category": "Backend & Tools"
+    },
+    {
+      "id": "pandas",
+      "name": "pandas",
+      "category": "Data & ML"
+    },
+    {
+      "id": "scikit-learn",
+      "name": "scikit-learn",
+      "category": "Data & ML"
+    },
+    {
+      "id": "xgboost",
+      "name": "XGBoost",
+      "category": "Data & ML"
+    },
+    {
+      "id": "tensorflow",
+      "name": "TensorFlow",
+      "category": "Data & ML"
+    },
+    {
       "id": "webxr",
       "name": "WebXR Device API",
       "category": "Game & AR"
@@ -420,31 +450,60 @@
       ]
     },
     {
+      "id": "doculens-ai",
+      "title": "DocuLens AI",
+      "kind": "ml",
+      "summary": "A document assistant I'm building: upload a PDF or text file, get a summary, and ask questions answered only from the document, with page citations.",
+      "bullets": [
+        "Upload a PDF or TXT file and get a short overview with key points.",
+        "Questions are answered from retrieved passages only, each with a page citation. It says so when the document doesn't contain the answer.",
+        "Local-first by design: an open-source Hugging Face model runs on my own machine, so documents aren't sent to an external API.",
+        "Python and FastAPI backend with a React and TypeScript frontend.",
+        "In progress: parsing, retrieval and an evaluation set to measure answer and citation quality."
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Diva1010/DoculensAI"
+        }
+      ],
+      "image": "images/projects/doculens-ai.webp",
+      "imageSize": [640, 640],
+      "techIds": ["python", "huggingface", "fastapi", "react"]
+    },
+    {
       "id": "bitcoin-analysis",
       "title": "Bitcoin Analysis",
       "kind": "ml",
-      "summary": "Machine learning project built using Python, PyTorch and other ML libraries.",
-      "bullets": [],
+      "summary": "Machine learning research on short-term Bitcoin price prediction, comparing regression and deep learning models and testing technical indicators.",
+      "bullets": [
+        "Compared Linear Regression, Random Forest, XGBoost and an LSTM for predicting Bitcoin's closing price on about 2.4 million one-minute Bitfinex records (2013 to 2019).",
+        "Random Forest performed best in the initial comparison, with an RMSE of 1.77 and an MAE of 0.70, ahead of Linear Regression, LSTM and XGBoost.",
+        "Tested RSI, Stochastic RSI, MACD, Bollinger Bands and Williams %R. They did not improve accuracy (RMSE 2.32 without, 2.57 with, in a separate experiment).",
+        "Explored forecasts 10, 30 and 60 minutes ahead. Prediction quality fell at the longer horizons.",
+        "Individual research project at Middlesex University, 2018 to 2019. A research experiment, not a trading strategy or financial advice."
+      ],
       "links": [
         {
           "label": "GitHub",
           "url": "https://github.com/Diva1010/BitcoinAnalysis"
         }
       ],
-      "techIds": [
-        "python",
-        "pytorch"
-      ]
+      "image": "images/projects/bitcoin-analysis.webp",
+      "imageSize": [640, 640],
+      "techIds": ["python", "pandas", "scikit-learn", "xgboost", "tensorflow"]
     },
     {
       "id": "spatial-measure",
       "title": "SpatialMeasure",
-      "kind": "web",
-      "summary": "An AR measuring-tape app built with the WebXR Device API, React Three Fiber, and @react-three/xr. Point your phone at a surface, tap to place points, and get live real-world distance readings - with two-point and multi-point polyline modes, unit conversion, temporal smoothing, and world-locked labels.",
+      "kind": "ar",
+      "summary": "A browser-based AR measuring tape built with WebXR and React Three Fiber. Tap to place points on a surface and read live real-world distances.",
       "bullets": [
-        "Built a browser-based AR measurement tool letting users measure real-world distances/areas with no app install, using WebXR hit-testing on mobile and desktop.",
-        "Architected state management across React Three Fiber's custom renderer and the DOM UI layer, solving a cross-reconciler bug that's a known pain point in R3F/XR apps.",
-        "Deployed and shipped to production on Vercel; tested across Android and iOS Safari WebXR support."
+        "Tap-to-place measuring in the browser with no app install, using WebXR hit-testing. Distances show in m, cm or ft.",
+        "Point-to-point and multi-point polyline modes, with undo, reset and world-locked labels on each segment.",
+        "Smooths tracked positions with an EMA filter and rejects jumps over 0.5 m between frames.",
+        "Fixed a cross-reconciler problem: the XR session state can't reach the DOM overlay, so a Zustand store bridges the two.",
+        "Tested on real Android hardware (Chrome with ARCore). Needs an ARCore-capable phone, and desktop browsers aren't supported."
       ],
       "links": [
         {
@@ -457,16 +516,8 @@
         }
       ],
       "image": "images/projects/spatial-measure.webp",
-      "imageSize": [
-        640,
-        640
-      ],
-      "techIds": [
-        "webxr",
-        "react-three-fiber",
-        "react-three-xr",
-        "vercel"
-      ]
+      "imageSize": [640, 640],
+      "techIds": ["webxr", "react-three-fiber", "react-three-xr", "vercel"]
     }
   ],
   "resume": {
@@ -481,12 +532,42 @@
   },
   "now": {
     "heading": "Now building",
-    "items": [
-      "Software Engineering",
-      "Interactive 3D Experiences",
-      "AR / VR / WebXR"
-    ],
-    "tagline": "Learning. Experimenting. Building."
+    "note": "Small Projects / Big Learnings",
+    "tagline": "Learning. Experimenting. Building.",
+    "projects": [
+      {
+        "number": "01",
+        "status": "In Progress",
+        "title": "DocuLens AI",
+        "description": "Summarise a document and ask questions answered only from its text, with citations.",
+        "tags": ["Python", "Hugging Face", "FastAPI", "React"],
+        "focus": [
+          { "text": "Minor updates & publish", "done": true },
+          { "text": "Improve the model", "done": false },
+          { "text": "More testing scenarios", "done": false }
+        ]
+      },
+      {
+        "number": "02",
+        "status": "Not Started",
+        "title": "GridSense",
+        "description": "Analyse energy usage, forecast demand, and compare tariff scenarios.",
+        "tags": ["Python", "pandas", "scikit-learn", "Streamlit"]
+      },
+      {
+        "number": "03",
+        "status": "In Progress",
+        "title": "Workspace Portfolio",
+        "description": "This 3D room portfolio, growing into a world you can walk through.",
+        "tags": ["React", "TypeScript", "Three.js", "R3F"],
+        "focus": [
+          { "text": "Polish UI, fix bugs", "done": false },
+          { "text": "Ground and sky outside", "done": false },
+          { "text": "Add a second room", "done": false },
+          { "text": "First-person avatar", "done": false }
+        ]
+      }
+    ]
   },
   "education": {
     "heading": "Wall of Degrees",

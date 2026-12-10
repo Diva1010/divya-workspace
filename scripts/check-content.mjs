@@ -36,6 +36,29 @@ for (const [rel, where] of found) {
 }
 
 {
+  const n = content.now ?? {}
+  const text = (where, v, max) => {
+    if (typeof v !== 'string' || !v.trim()) errors.push(`now.${where}: required`)
+    else if (v.trim().length > max) errors.push(`now.${where}: ${v.trim().length} characters (max ${max}) will not fit the board`)
+  }
+  text('heading', n.heading, 14); text('note', n.note, 40); text('tagline', n.tagline, 40)
+  const noteLines = (n.note ?? '').split('/').map((l) => l.trim()).filter(Boolean)
+  if (noteLines.length > 2 || noteLines.some((l) => l.length > 16)) errors.push('now.note: at most 2 lines (split on /) of 16 characters each')
+  const projects = n.projects ?? []
+  if (projects.length < 2 || projects.length > 3) errors.push(`now.projects: ${projects.length} projects (need 2 or 3)`)
+  projects.forEach((p, i) => {
+    const w = `projects[${i}]`
+    if (!/^\d{2}$/.test(p.number ?? '')) errors.push(`now.${w}.number: must be two digits`)
+    if (!['Not Started', 'In Progress', 'Completed'].includes(p.status)) errors.push(`now.${w}.status: must be Not Started, In Progress or Completed`)
+    text(`${w}.title`, p.title, 20); text(`${w}.description`, p.description, p.focus?.length ? 84 : 110)
+    if (!p.tags?.length || p.tags.length > 4) errors.push(`now.${w}.tags: ${p.tags?.length ?? 0} tags (need 1 to 4)`)
+    ;(p.tags ?? []).forEach((t, j) => text(`${w}.tags[${j}]`, t, 14))
+    if ((p.focus?.length ?? 0) > 4) errors.push(`now.${w}.focus: ${p.focus.length} items (max 4, or omit)`)
+    ;(p.focus ?? []).forEach((f, j) => { text(`${w}.focus[${j}].text`, f.text, 24); if (typeof f.done !== 'boolean') errors.push(`now.${w}.focus[${j}].done: must be true or false`) })
+  })
+}
+
+{
   const { MARKERS, HOTSPOT_IDS, NO_MARKER, ROOM_BOUNDS, LABEL_ONLY, markerPos } = await import('../src/scene/markers.ts')
   const room = JSON.parse(fs.readFileSync('src/zones/room.json', 'utf8'))
   const covered = new Set(MARKERS.flatMap((m) => m.covers))

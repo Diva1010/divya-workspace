@@ -12,6 +12,7 @@ import { content, educationStatus, getCurrentRead, getReading, getTravel, siteTi
 import { Scene } from '../scene/Scene'
 import { setSparkles, useMarkerUi } from '../scene/markerState'
 import { MarkerOverlay } from './MarkerOverlay'
+import { NowPlain } from './parts'
 import { THEMES, THEME_SWATCH, type ThemeName } from '../scene/themes'
 import { back, failScene, focus, reset, setTheme, setTime, toggleBlind, toggleFloorLamp, toggleLamp, toggleRoof, toggleSideLamp, useFocus } from '../store/focus'
 import type { ContentKey, TimeOfDay } from '../zones/types'
@@ -149,16 +150,15 @@ function Controls({ inert }: { inert: boolean }) {
 
 function WallText() {
   const { identity, now, education } = content
-  const items = now.items.filter((i) => i.trim())
   return (
     <section className="sr-only" aria-label="On the walls">
       <p>Framed print: Modern Family, Favorite Show of All Time</p>
       {identity.name.trim() && <p>{identity.name}</p>}
       {identity.title.trim() && <p>{identity.title}</p>}
-      {(now.heading.trim() || items.length > 0 || now.tagline.trim()) && (
+      {(now.heading.trim() || now.projects.length > 0 || now.tagline.trim()) && (
         <>
           {now.heading.trim() && <h2>{now.heading}</h2>}
-          {items.length > 0 && <ul>{items.map((i, n) => <li key={n}>{i}</li>)}</ul>}
+          <NowPlain heading="h3" />
           {now.tagline.trim() && <p>{now.tagline}</p>}
         </>
       )}

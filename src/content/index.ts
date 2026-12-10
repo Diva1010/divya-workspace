@@ -1,7 +1,7 @@
 import raw from './content.json'
 import { TECH_CATEGORIES, TECH_CATEGORY_COLORS, type Company, type Content, type ExperienceRole, type Project, type Technology } from './types'
 
-export { TECH_CATEGORY_COLORS } from './types'
+export { NOW_STATUS_COLORS, TECH_CATEGORY_COLORS } from './types'
 export type { Company, Content, ExperienceRole, Project, Technology } from './types'
 
 type RawRole = Omit<ExperienceRole, 'companyId' | 'techIds'> & { companyId?: string; techIds?: string[]; org?: string; tech?: string[] }

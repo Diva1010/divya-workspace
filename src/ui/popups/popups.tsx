@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { categoryColor, content, techsByCategory } from '../../content'
+import { categoryColor, content, NOW_STATUS_COLORS, techsByCategory } from '../../content'
 import { back, focus } from '../../store/focus'
 import { AboutPhoto, DownloadPdf, Empty, ProjectTile, projectItemId, safeHref } from '../parts'
 import { Book } from './Book'
@@ -41,13 +41,26 @@ export function ExperiencePopup() {
 }
 
 export function NowPopup() {
-  const { heading, items, tagline } = content.now
-  const list = items.map((i) => i.trim()).filter(Boolean)
+  const { heading, note, tagline, projects } = content.now
+  const noteText = note.split('/').map((l) => l.trim()).filter(Boolean).join(' · ')
   return (
     <PopupShell title={heading.trim() || title('now')} variant="side">
-      {list.length > 0 && <ul className="now-list">{list.map((i, n) => <li key={n}>{i}</li>)}</ul>}
+      {noteText && <p className="now-note">{noteText}</p>}
+      {projects.map((p, n) => (
+        <article className="now-proj" key={n}>
+          <h3><span className="now-num">{p.number}</span><span>{p.title}</span><span className="now-badge" style={{ background: NOW_STATUS_COLORS[p.status]?.bg, color: NOW_STATUS_COLORS[p.status]?.ink }}>{p.status}</span></h3>
+          <p>{p.description}</p>
+          {p.tags.length > 0 && <ul className="now-pills" aria-label="Tech">{p.tags.map((t, i) => <li key={i}>{t}</li>)}</ul>}
+          {(p.focus ?? []).length > 0 && (
+            <>
+              <p className="now-focus-label">Current Focus</p>
+              <ul className="now-focus">{(p.focus ?? []).map((f, i) => <li key={i} className={f.done ? 'done' : undefined}><i aria-hidden="true">{f.done ? '✓' : ''}</i><span>{f.text}<span className="sr-only">{f.done ? ' (done)' : ' (not done)'}</span></span></li>)}</ul>
+            </>
+          )}
+        </article>
+      ))}
       {tagline.trim() && <p className="muted">{tagline}</p>}
-      {list.length === 0 && !tagline.trim() && <Empty />}
+      {projects.length === 0 && !tagline.trim() && <Empty />}
     </PopupShell>
   )
 }

@@ -1,4 +1,4 @@
-export type IconName = 'user' | 'briefcase' | 'folder' | 'gear' | 'document' | 'envelope' | 'rocket' | 'cap' | 'presentation' | 'sun' | 'sunset' | 'moon' | 'lamp' | 'home' | 'rotateCcw' | 'x' | 'externalLink' | 'download' | 'bookOpen' | 'mapPin' | 'star' | 'heart' | 'trophy' | 'sparkles'
+export type IconName = 'user' | 'briefcase' | 'folder' | 'gear' | 'document' | 'envelope' | 'rocket' | 'cap' | 'presentation' | 'sun' | 'sunset' | 'moon' | 'lamp' | 'home' | 'rotateCcw' | 'x' | 'externalLink' | 'download' | 'bookOpen' | 'mapPin' | 'star' | 'heart' | 'trophy' | 'sparkles' | 'barChart' | 'leaf' | 'target' | 'check' | 'trendUp' | 'room'
 
 export const ICON_PATHS: Record<IconName, string[]> = {
   user: [
@@ -113,6 +113,36 @@ export const ICON_PATHS: Record<IconName, string[]> = {
     'M20 2v4',
     'M22 4h-4',
     'M6 18a2 2 0 1 0-4 0 2 2 0 1 0 4 0',
+  ],
+  barChart: [
+    'M4 15h4v6H4z',
+    'M10 9h4v12h-4z',
+    'M16 3h4v18h-4z',
+  ],
+  leaf: [
+    'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z',
+    'M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12',
+  ],
+  target: [
+    'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18z',
+    'M12 7a5 5 0 1 0 0 10 5 5 0 1 0 0-10z',
+    'M12 11a1 1 0 1 0 0 2 1 1 0 1 0 0-2z',
+  ],
+  check: [
+    'M4 12.5l5 5L20 6.5',
+  ],
+  trendUp: [
+    'M4 21v-6h4v6',
+    'M10 21v-9h4v9',
+    'M16 21v-13h4v13',
+    'M3 10l6-5 4 3 7-6',
+    'M15 2h5v5',
+  ],
+  room: [
+    'M12 2l9 5v10l-9 5-9-5V7z',
+    'M12 12L3 17',
+    'M12 12l9 5',
+    'M12 12V2',
   ],
   x: [
     'M18 6 6 18',

@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import * as THREE from 'three'
-import { BOARD_H, BOARD_TEX_W, BOARD_W, drawBoard } from './boardDesign'
-import { BOARD_FONT, loadFont } from './fonts'
+import { BOARD_FONTS, BOARD_H, BOARD_TEX_W, BOARD_W, drawBoard } from './boardDesign'
+import { loadFont } from './fonts'
 import { panel } from './geometry'
 import { hitMaterial } from './hitProxy'
 import { wallFade } from './runtime'
@@ -36,11 +36,12 @@ function useBoardMaterial() {
   const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55, metalness: 0 }), [tex])
   useEffect(() => {
     let alive = true
-    drawBoard(cv)
+    drawBoard(cv, false)
     tex.needsUpdate = true
-    const sample = [content.now.heading, ...content.now.items, content.now.tagline].join(' ') || 'A'
-    loadFont(`700 40px ${BOARD_FONT}`, sample).then((ok) => {
-      if (!alive || !ok) return
+    const { heading, note, tagline, projects } = content.now
+    const sample = [heading, note, tagline, ...projects.flatMap((p) => [p.number, p.status, p.title, p.description, ...p.tags, ...(p.focus ?? []).map((f) => f.text)])].join(' ') || 'A'
+    Promise.all(BOARD_FONTS.map((spec) => loadFont(spec, sample))).then(() => {
+      if (!alive) return
       drawBoard(cv)
       tex.needsUpdate = true
     })

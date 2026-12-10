@@ -51,7 +51,7 @@ export interface Project {
   id: string
   title: string
   tagline?: string
-  kind: 'game' | 'web' | 'ml'
+  kind: 'game' | 'web' | 'ml' | 'ar'
   summary: string
   bullets: string[]
   links: Link[]
@@ -84,6 +84,14 @@ export interface Content {
     photos?: { path: string; thumb?: string; alt: string; caption?: string; place?: string; width?: number; height?: number; credit?: { author: string; license: string; licenseUrl?: string; source: string } }[]
   }
   wallArt?: Partial<Record<"leaf" | "sunrise" | "wildflowers" | "moon" | "photo1" | "photo2" | "photo3", string>>
-  now: { heading: string; items: string[]; tagline: string }
+  now: { heading: string; note: string; tagline: string; projects: NowProject[] }
   education: { heading: string; tagline: string; notes?: string[]; items: { degree: string; institution: string; location?: string; years: string; status: string; details?: string; logo?: string }[] }
 }
+
+export const NOW_STATUSES = ['Not Started', 'In Progress', 'Completed'] as const
+export const NOW_STATUS_COLORS: Record<(typeof NOW_STATUSES)[number], { bg: string; ink: string }> = {
+  'Not Started': { bg: '#F8C9C4', ink: '#8E2A24' },
+  'In Progress': { bg: '#FAD7A0', ink: '#8A4B0B' },
+  Completed: { bg: '#BFE5CB', ink: '#1F6B3E' },
+}
+export interface NowProject { number: string; status: (typeof NOW_STATUSES)[number]; title: string; description: string; tags: string[]; focus?: { text: string; done: boolean }[] }

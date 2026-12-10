@@ -67,6 +67,8 @@ Budget: 5 MB or less total for the MVP scene, about 100k triangles visible, text
 | ----- | ------ | ---------- | ---- |
 | public/images/projects/royal-run.webp | `royal run sqaure cover.png` supplied by the owner (1254 x 1254 RGB PNG, 2,232 KB; the original is in `assets-src/projects/`) | Project promotional artwork supplied by the owner (an illustrative graphic, not a screenshot of the running app). Resized to 640 x 640 (no crop), WebP quality 70 (quality 80 was over 60 KB), with `sharp` (a one-off run, nothing added to package.json). | 58.6 KB |
 | public/images/projects/spatial-measure.webp | `webxr_measurement.png` supplied by the owner (1254 x 1254 RGB PNG, 1,942 KB; the original is in `assets-src/projects/`) | Project promotional artwork supplied by the owner (an illustrative graphic, not a screenshot of the running app). Resized to 640 x 640 (no crop), WebP quality 80, with `sharp`. | 54.0 KB |
+| public/images/projects/doculens-ai.webp | `DocuLens AI.png` supplied by the owner (1254 x 1254 RGB PNG, 1,859 KB; the original is in `assets-src/projects/`) | Project promotional artwork supplied by the owner (an illustrative graphic, not a screenshot of the running app). Resized to 640 x 640 (no crop), WebP quality 80, with `sharp`. | 55.1 KB |
+| public/images/projects/bitcoin-analysis.webp | `Bitcoin Analysis.png` supplied by the owner (PNG, 2,014 KB; the original is in `assets-src/projects/`) | Project promotional artwork supplied by the owner (an illustrative graphic, not a screenshot). Resized to 640 x 640 (no crop), WebP quality 70 (quality 80 was over 60 KB), with `sharp`. | 59.4 KB |
 
 - Their alt text is the project title plus " promotional artwork". A project without an image (Bitcoin Analysis) shows a generated fallback card.
 
